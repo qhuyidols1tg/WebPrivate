@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple To-Do List</title>
+</head>
+<body>
+<script>
+let todoList = [];
+while (true) {
+  
+    let choice = prompt(
+        "Bạn muốn làm gì?\n" +
+        "add    - Thêm công việc\n" +
+        "show   - Hiển thị danh sách\n" +
+        "edit   - Sửa công việc\n" +
+        "remove - Xóa công việc\n" +
+        "exit   - Thoát chương trình"
+    );
+
+    if (choice === null) {
+     
+        alert("Cảm ơn bạn đã sử dụng chương trình. Tạm biệt!");
+        break;
+    }
+
+    choice = choice.trim().toLowerCase();
+    switch (choice) {
+        case "add": {
+            let newTask = prompt("Nhập tên công việc mới:");
+            if (newTask && newTask.trim() !== "") {
+                todoList.push(newTask.trim());
+                alert("Đã thêm công việc: " + newTask.trim());
+            } else {
+                alert("Tên công việc không hợp lệ!");
+            }
+            break;
+        }
+
+        case "show": {
+           
+            if (todoList.length === 0) {
+                alert("Danh sách công việc đang trống.");
+            } else {
+                let message = "Danh sách công việc:\n";
+       
+                let index = 1;
+                for (let task of todoList) {
+                    message += `${index}. ${task}\n`;
+                    index++;
+                }
+                alert(message);
+            }
+            break;
+        }
+
+        case "edit": {
+            if (todoList.length === 0) {
+                alert("Danh sách đang trống, không có gì để sửa.");
+                break;
+            }
+
+            let oldTask = prompt("Nhập tên công việc bạn muốn sửa:");
+            if (!oldTask) {
+                alert("Tên công việc không hợp lệ!");
+                break;
+            }
+
+        
+            let foundIndex = -1;
+            for (let i = 0; i < todoList.length; i++) {
+                if (todoList[i] === oldTask) {
+                    foundIndex = i;
+                    break;
+                }
+            }
+
+            if (foundIndex === -1) {
+                alert("Công việc không tồn tại!");
+            } else {
+                let newTaskName = prompt("Nhập nội dung mới cho công việc:");
+                if (newTaskName && newTaskName.trim() !== "") {
+                    todoList[foundIndex] = newTaskName.trim();
+                    alert("Đã cập nhật công việc.");
+                } else {
+                    alert("Nội dung mới không hợp lệ!");
+                }
+            }
+            break;
+        }
+
+        case "remove": {
+            
+            if (todoList.length === 0) {
+                alert("Danh sách đang trống, không có gì để xóa.");
+                break;
+            }
+
+            let taskToRemove = prompt("Nhập tên công việc bạn muốn xóa:");
+            if (!taskToRemove) {
+                alert("Tên công việc không hợp lệ!");
+                break;
+            }
+
+           
+            let removeIndex = -1;
+            for (let i = 0; i < todoList.length; i++) {
+                if (todoList[i] === taskToRemove) {
+                    removeIndex = i;
+                    break;
+                }
+            }
+
+            if (removeIndex === -1) {
+                alert("Công việc không tồn tại!");
+            } else {
+                
+                for (let i = removeIndex; i < todoList.length - 1; i++) {
+                    todoList[i] = todoList[i + 1];
+                }
+               
+                todoList.length = todoList.length - 1;
+
+                alert("Đã xóa công việc: " + taskToRemove);
+            }
+            break;
+        }
+
+        case "exit": {
+     
+            alert("Cảm ơn bạn đã sử dụng chương trình. Tạm biệt!");
+          
+            break;
+        }
+
+        default: {
+        
+            alert("Lệnh không hợp lệ. Vui lòng nhập: add, show, edit, remove hoặc exit.");
+            break;
+        }
+    }
+
+    if (choice === "exit") {
+        break;
+    }
+}
+</script>
+</body>
+</html>
