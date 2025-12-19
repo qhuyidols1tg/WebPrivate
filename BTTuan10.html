@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Grade Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eaf2ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 520px;
+            max-width: calc(100% - 28px);
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 26px 26px 22px 26px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            margin: 0 0 18px 0;
+            color: #1f2d3d;
+        }
+
+        .input {
+            width: 100%;
+            height: 46px;
+            padding: 0 16px;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 14px;
+            background: #fbfbfb;
+        }
+
+        .input:focus {
+            border-color: #7aa7ff;
+            background: #ffffff;
+        }
+
+        .btn {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 12px;
+            background: #3b82f6;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .section {
+            margin-top: 18px;
+            font-weight: bold;
+            color: #6b7280;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .list {
+            margin-top: 10px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #ffffff;
+        }
+
+        .name {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .name:hover {
+            text-decoration: underline;
+        }
+
+        .score {
+            font-weight: bold;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .pass {
+            color: #16a34a;
+        }
+
+        .fail {
+            color: #dc2626;
+        }
+
+        .hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">Nhập điểm sinh viên</div>
+
+    <input class="input" id="name" type="text" placeholder="Nhập tên sinh viên...">
+    <input class="input" id="score" type="text" placeholder="Điểm số (0-10)...">
+
+    <button class="btn" id="btnAdd" type="button">Thêm vào danh sách</button>
+
+    <div class="section">DANH SÁCH LỚP</div>
+    <ul class="list" id="list"></ul>
+
+    <div class="hint">
+        Điểm &gt;= 5 hiển thị xanh, &lt; 5 hiển thị đỏ. Click vào tên để xóa dòng.
+    </div>
+</div>
+
+<script>
+    var inputName = document.getElementById("name");
+    var inputScore = document.getElementById("score");
+    var btnAdd = document.getElementById("btnAdd");
+    var list = document.getElementById("list");
+
+    var data = [];
+
+    function isValidScore(s) {
+        var n = parseFloat(s);
+        if (isNaN(n)) return false;
+        if (n < 0 || n > 10) return false;
+        return true;
+    }
+
+    function render() {
+        list.innerHTML = "";
+
+        for (var i = 0; i < data.length; i++) {
+            var li = document.createElement("li");
+            li.className = "item";
+
+            var spanName = document.createElement("span");
+            spanName.className = "name";
+            spanName.textContent = data[i].name;
+            spanName.setAttribute("data-index", i);
+
+            var spanScore = document.createElement("span");
+            spanScore.className = "score";
+            spanScore.textContent = data[i].score;
+
+            if (data[i].score >= 5) {
+                spanName.classList.add("pass");
+                spanScore.classList.add("pass");
+            } else {
+                spanName.classList.add("fail");
+                spanScore.classList.add("fail");
+            }
+
+            li.appendChild(spanName);
+            li.appendChild(spanScore);
+            list.appendChild(li);
+        }
+    }
+
+    function addStudent() {
+        var name = inputName.value.trim();
+        var scoreStr = inputScore.value.trim();
+
+        if (name === "") {
+            alert("Vui lòng nhập tên sinh viên");
+            inputName.focus();
+            return;
+        }
+
+        if (!isValidScore(scoreStr)) {
+            alert("Điểm không hợp lệ (0-10)");
+            inputScore.focus();
+            return;
+        }
+
+        var score = parseFloat(scoreStr);
+
+        data.push({
+            name: name,
+            score: score
+        });
+
+        inputName.value = "";
+        inputScore.value = "";
+        inputName.focus();
+
+        render();
+    }
+
+    btnAdd.onclick = function() {
+        addStudent();
+    };
+
+    inputScore.onkeydown = function(e) {
+        if (e.key === "Enter") {
+            addStudent();
+        }
+    };
+
+    list.onclick = function(e) {
+        if (e.target && e.target.classList.contains("name")) {
+            var idx = parseInt(e.target.getAttribute("data-index"), 10);
+            if (!isNaN(idx)) {
+                data.splice(idx, 1);
+                render();
+            }
+        }
+    };
+</script>
+
+</body>
+</html>

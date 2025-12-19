@@ -2,148 +2,613 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Simple To-Do List</title>
+    <title>Câu 1 - 16899</title>
+
+    <style>
+        /* ================== RESET ================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .wrap {
+            width: 1000px;
+            margin: 20px auto;
+            background: #ffffff;
+            border: 1px solid #cfcfcf;
+        }
+
+        /* ================== LAYOUT ================== */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .main {
+            display: flex;
+            min-height: 560px;
+        }
+
+        .menu {
+            width: 260px;
+            background: #ffffff;
+            padding: 14px;
+            border-right: 1px solid #e5e5e5;
+
+            /* tránh submenu bị che */
+            position: relative;
+            z-index: 50;
+            overflow: visible;
+        }
+
+        .content {
+            flex: 1;
+            background: #ffffff;
+            padding: 14px;
+
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        /* ================== HEADER (Hình 2) ================== */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px 0 14px;
+        }
+
+        .logo-box {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box img {
+            height: 48px;
+            width: auto;
+            display: block;
+        }
+
+        .cart-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #000000;
+            font-size: 12px;
+        }
+
+        .cart-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ff4aa7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .cart-text b {
+            display: block;
+            font-size: 12px;
+        }
+
+        .cart-text span {
+            color: #777;
+        }
+
+        .nav-search {
+            margin-top: 10px;
+            background: #ff3399; /* theo đề */
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            background: #ffccff;  /* hover nền hồng nhạt */
+            color: #000000;
+        }
+
+        .search-box {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box input {
+            height: 30px;
+            width: 240px;
+            padding: 0 10px;
+            border: 1px solid #cfcfcf;
+            outline: none;
+        }
+
+        .search-box select {
+            height: 30px;
+            border: 1px solid #cfcfcf;
+            outline: none;
+            padding: 0 8px;
+            background: #ffffff;
+        }
+
+        .search-box button {
+            height: 30px;
+            width: 36px;
+            border: 1px solid #cfcfcf;
+            background: #ffcc33; /* giống nút vàng bên phải */
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ================== MENU (Hình 3) ================== */
+        .menu-title {
+            background: #ffcc33; /* vàng */
+            color: #000000;
+            font-weight: bold;
+            padding: 12px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #d9d9d9;
+        }
+
+        .hamburger {
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border: 1px solid #d9d9d9;
+            border-top: none;
+        }
+
+        .menu-list > li {
+            position: relative;
+        }
+
+        .menu-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: #000000;
+            background: #ffffff;
+            border-top: 1px solid #999999; /* viền 1px xám */
+            font-size: 14px;
+        }
+
+        .menu-list a .arrow {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 220px;
+            background: #ffffff;
+            border: 1px solid #d9d9d9;
+            z-index: 999;
+        }
+
+        .submenu a {
+            border: none;
+            border-bottom: 1px solid #e9e9e9;
+            padding: 10px 12px;
+            color: #000000;
+            background: #ffffff;
+            text-decoration: none;
+            display: block;
+        }
+
+        .submenu a:hover {
+            background: #f7f7f7;
+        }
+
+        /* Hover vào Flower Basket hiện menu cấp 2 */
+        .has-sub:hover .submenu {
+            display: block;
+        }
+
+        /* ================== CONTENT (Hình 4) ================== */
+        .specials {
+            border: 1px solid #e1e1e1;
+            background: #ffffff;
+        }
+
+        .specials-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .specials-head .title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #000000;
+        }
+
+        .specials-head .nav {
+            color: #999;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 cột */
+            gap: 14px;
+            padding: 14px;
+        }
+
+        .item {
+            display: flex;
+            gap: 12px;
+            border: 1px solid #ededed;
+            background: #ffffff;
+            padding: 10px;
+        }
+
+        .item-img {
+            width: 90px;
+            height: 70px;
+            border: 1px solid #ededed;
+            background: #fafafa;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 12px;
+            color: #666;
+            margin: 0 0 6px 0;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .price-new {
+            color: #ff33cc; /* giá đã giảm */
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .price-old {
+            color: #999999; /* giá chưa giảm */
+            text-decoration: line-through;
+            font-size: 11px;
+        }
+
+        .btn-cart {
+            height: 26px;
+            padding: 0 10px;
+            border: 1px solid #cfcfcf;
+            background: #eeeeee; /* nền xám nhạt */
+            color: #000000;      /* chữ đen */
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .btn-cart:hover {
+            background: #ff33cc; /* hover hồng */
+            color: #ffffff;
+            border-color: #ff33cc;
+        }
+
+        /* 3 khối cuối */
+        .bottom-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            padding: 14px;
+            border-top: 1px solid #e1e1e1;
+        }
+
+        .box {
+            height: 80px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: #000000;
+        }
+
+        .box .mini-ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .box .txt b {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .box .txt span {
+            font-size: 11px;
+            color: #333;
+        }
+
+        .box.green { background: #33cc66; }
+        .box.orange { background: #ff6666; }
+        .box.pink { background: #ff66ff; }
+    </style>
 </head>
+
 <body>
-<script>
-let todoList = [];
-while (true) {
-  
-    let choice = prompt(
-        "Bạn muốn làm gì?\n" +
-        "add    - Thêm công việc\n" +
-        "show   - Hiển thị danh sách\n" +
-        "edit   - Sửa công việc\n" +
-        "remove - Xóa công việc\n" +
-        "exit   - Thoát chương trình"
-    );
 
-    if (choice === null) {
-     
-        alert("Cảm ơn bạn đã sử dụng chương trình. Tạm biệt!");
-        break;
-    }
+<div class="wrap">
 
-    choice = choice.trim().toLowerCase();
-    switch (choice) {
-        case "add": {
-            let newTask = prompt("Nhập tên công việc mới:");
-            if (newTask && newTask.trim() !== "") {
-                todoList.push(newTask.trim());
-                alert("Đã thêm công việc: " + newTask.trim());
-            } else {
-                alert("Tên công việc không hợp lệ!");
-            }
-            break;
-        }
+    <!-- ================== HEADER ================== -->
+    <header class="header">
 
-        case "show": {
-           
-            if (todoList.length === 0) {
-                alert("Danh sách công việc đang trống.");
-            } else {
-                let message = "Danh sách công việc:\n";
-       
-                let index = 1;
-                for (let task of todoList) {
-                    message += `${index}. ${task}\n`;
-                    index++;
-                }
-                alert(message);
-            }
-            break;
-        }
+        <div class="topbar">
 
-        case "edit": {
-            if (todoList.length === 0) {
-                alert("Danh sách đang trống, không có gì để sửa.");
-                break;
-            }
+            <div class="logo-box">
+                <img src="images/logo.png" alt="Logo">
+            </div>
 
-            let oldTask = prompt("Nhập tên công việc bạn muốn sửa:");
-            if (!oldTask) {
-                alert("Tên công việc không hợp lệ!");
-                break;
-            }
+            <div class="cart-box">
+                <div class="cart-icon">&#43;</div>
+                <div class="cart-text">
+                    <b>Cart</b>
+                    <span>0 items</span>
+                </div>
+            </div>
 
-        
-            let foundIndex = -1;
-            for (let i = 0; i < todoList.length; i++) {
-                if (todoList[i] === oldTask) {
-                    foundIndex = i;
-                    break;
-                }
-            }
+        </div>
 
-            if (foundIndex === -1) {
-                alert("Công việc không tồn tại!");
-            } else {
-                let newTaskName = prompt("Nhập nội dung mới cho công việc:");
-                if (newTaskName && newTaskName.trim() !== "") {
-                    todoList[foundIndex] = newTaskName.trim();
-                    alert("Đã cập nhật công việc.");
-                } else {
-                    alert("Nội dung mới không hợp lệ!");
-                }
-            }
-            break;
-        }
+        <div class="nav-search">
 
-        case "remove": {
-            
-            if (todoList.length === 0) {
-                alert("Danh sách đang trống, không có gì để xóa.");
-                break;
-            }
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Brands</a>
+                <a href="#">Gift Certificates</a>
+                <a href="#">More</a>
+            </nav>
 
-            let taskToRemove = prompt("Nhập tên công việc bạn muốn xóa:");
-            if (!taskToRemove) {
-                alert("Tên công việc không hợp lệ!");
-                break;
-            }
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <select>
+                    <option>Categories</option>
+                    <option>Roses</option>
+                    <option>Flower Basket</option>
+                    <option>Gerberas</option>
+                    <option>Orchids</option>
+                </select>
+                <button type="button">&#9658;</button>
+            </div>
 
-           
-            let removeIndex = -1;
-            for (let i = 0; i < todoList.length; i++) {
-                if (todoList[i] === taskToRemove) {
-                    removeIndex = i;
-                    break;
-                }
-            }
+        </div>
 
-            if (removeIndex === -1) {
-                alert("Công việc không tồn tại!");
-            } else {
-                
-                for (let i = removeIndex; i < todoList.length - 1; i++) {
-                    todoList[i] = todoList[i + 1];
-                }
-               
-                todoList.length = todoList.length - 1;
+    </header>
 
-                alert("Đã xóa công việc: " + taskToRemove);
-            }
-            break;
-        }
+    <!-- ================== MAIN ================== -->
+    <div class="main">
 
-        case "exit": {
-     
-            alert("Cảm ơn bạn đã sử dụng chương trình. Tạm biệt!");
-          
-            break;
-        }
+        <!-- ================== MENU ================== -->
+        <aside class="menu">
 
-        default: {
-        
-            alert("Lệnh không hợp lệ. Vui lòng nhập: add, show, edit, remove hoặc exit.");
-            break;
-        }
-    }
+            <div class="menu-title">
+                <span>CATEGORIES</span>
+                <span class="hamburger">&#9776;</span>
+            </div>
 
-    if (choice === "exit") {
-        break;
-    }
-}
-</script>
+            <ul class="menu-list">
+
+                <li>
+                    <a href="#">
+                        <span>Roses</span>
+                        <span class="arrow">&#9658;</span>
+                    </a>
+                </li>
+
+                <li class="has-sub">
+                    <a href="#">
+                        <span>Flower Basket</span>
+                        <span class="arrow">&#9658;</span>
+                    </a>
+
+                    <div class="submenu">
+                        <a href="#">Macs</a>
+                        <a href="#">Windows</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <span>Gerberas</span>
+                        <span class="arrow">&#9658;</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <span>Orchids</span>
+                        <span class="arrow">&#9658;</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ================== CONTENT ================== -->
+        <section class="content">
+
+            <div class="specials">
+
+                <div class="specials-head">
+                    <div class="title">SPECIALS</div>
+                    <div class="nav">&#8249; &#8250;</div>
+                </div>
+
+                <div class="grid">
+
+                    <div class="item">
+                        <div class="item-img">
+                            <img src="images/p1.png" alt="p1">
+                        </div>
+
+                        <div class="item-info">
+                            <p class="item-name">Aliquam Quaerat Voluptatem</p>
+
+                            <div class="price-row">
+                                <div class="price-new">$110.00</div>
+                                <div class="price-old">$222.00</div>
+                            </div>
+
+                            <button class="btn-cart" type="button">&#43; Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-img">
+                            <img src="images/p2.png" alt="p2">
+                        </div>
+
+                        <div class="item-info">
+                            <p class="item-name">Aliquam Quat Voluptatem</p>
+
+                            <div class="price-row">
+                                <div class="price-new">$98.00</div>
+                                <div class="price-old">$222.00</div>
+                            </div>
+
+                            <button class="btn-cart" type="button">&#43; Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-img">
+                            <img src="images/p3.png" alt="p3">
+                        </div>
+
+                        <div class="item-info">
+                            <p class="item-name">Aliquam Quaerat Voluptatem</p>
+
+                            <div class="price-row">
+                                <div class="price-new">$98.00</div>
+                                <div class="price-old">$222.00</div>
+                            </div>
+
+                            <button class="btn-cart" type="button">&#43; Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-img">
+                            <img src="images/p4.png" alt="p4">
+                        </div>
+
+                        <div class="item-info">
+                            <p class="item-name">Aspetur Autodit Autfugit</p>
+
+                            <div class="price-row">
+                                <div class="price-new">$222.00</div>
+                                <div class="price-old">$222.00</div>
+                            </div>
+
+                            <button class="btn-cart" type="button">&#43; Add To Cart</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bottom-boxes">
+
+                    <div class="box green">
+                        <div class="mini-ico">&#9733;</div>
+                        <div class="txt">
+                            <b>Seasonal Stock</b>
+                            <span>Occasional items</span>
+                        </div>
+                    </div>
+
+                    <div class="box orange">
+                        <div class="mini-ico">&#10047;</div>
+                        <div class="txt">
+                            <b>Fresh Always</b>
+                            <span>Daily new stock</span>
+                        </div>
+                    </div>
+
+                    <div class="box pink">
+                        <div class="mini-ico">&#10084;</div>
+                        <div class="txt">
+                            <b>Unique Bouquet</b>
+                            <span>Great looking</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
 </body>
 </html>
